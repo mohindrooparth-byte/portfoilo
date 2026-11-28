@@ -58,7 +58,7 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-purple-400" />
             <span>
-              Submitted for S&AI Evaluation (10 Marks) at Newton School of Technology.
+              Submitted for S&AI Evaluation at Newton School of Technology.
             </span>
           </div>
 

@@ -102,8 +102,6 @@ export default function Contributions() {
             >
               <span className="w-2 h-2 rounded-full animate-ping" style={{ backgroundColor: themeConfig.accent }} />
               <span>Section 3 • S&AI Evaluation Rubric</span>
-              <span className="w-1 h-1 rounded-full bg-purple-400" />
-              <span className="font-bold text-white">Weight: 3 Marks (Core Section)</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight flex items-center gap-3">
               <span>S&AI Open Source Contributions</span>

@@ -48,12 +48,12 @@ export default function Navbar({ activeSection, onNavigate }) {
 
   const navItems = [
     { name: 'Home', href: '#home', id: 'home' },
-    { name: 'About', href: '#about', id: 'about', badge: '1M' },
-    { name: 'Skills', href: '#skills', id: 'skills', badge: '1.5M' },
-    { name: 'Contributions', href: '#contributions', id: 'contributions', badge: '3M', highlight: true },
-    { name: 'Projects', href: '#projects', id: 'projects', badge: '2.5M' },
-    { name: 'Education', href: '#education', id: 'education', badge: '1M' },
-    { name: 'Contact', href: '#contact', id: 'contact', badge: '1M' }
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Contributions', href: '#contributions', id: 'contributions', highlight: true },
+    { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Education', href: '#education', id: 'education' },
+    { name: 'Contact', href: '#contact', id: 'contact' }
   ];
 
   const handleNavClick = (href, id) => {
@@ -258,7 +258,7 @@ export default function Navbar({ activeSection, onNavigate }) {
             <div className="px-3 py-2 mb-2 rounded-xl text-xs font-mono flex items-center justify-between border"
                  style={{ backgroundColor: `${themeConfig.accent}20`, borderColor: `${themeConfig.accent}40`, color: themeConfig.accent }}>
               <span>S&AI Practicum Evaluation</span>
-              <span className="font-bold">10 Marks Rubric</span>
+              <span className="font-bold">Evaluation Rubric</span>
             </div>
 
             {/* Nav list */}

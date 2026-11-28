@@ -38,8 +38,6 @@ export default function Projects() {
               }}
             >
               <span>Section 4 • S&AI Evaluation Rubric</span>
-              <span className="w-1 h-1 rounded-full bg-cyan-400" />
-              <span className="font-bold text-white">Weight: 2.5 Marks</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Featured 3D Technical Projects

@@ -61,8 +61,6 @@ export default function Contact() {
               }}
             >
               <span>Section 6 • S&AI Evaluation Rubric</span>
-              <span className="w-1 h-1 rounded-full bg-purple-400" />
-              <span className="font-bold text-white">Weight: 1 Mark</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Contact & Developer Channels

@@ -43,8 +43,6 @@ export default function Education() {
               }}
             >
               <span>Section 5 • S&AI Evaluation Rubric</span>
-              <span className="w-1 h-1 rounded-full bg-amber-400" />
-              <span className="font-bold text-white">Weight: 1 Mark</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Education & Verified Achievements

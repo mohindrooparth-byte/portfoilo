@@ -39,14 +39,13 @@ export const personalInfo = {
   evaluation: {
     course: "Software and AI (S&AI) Project",
     institution: "Newton School of Technology",
-    totalMarks: 10,
     rubricSections: [
-      { section: "About Me", weight: "1 Mark", id: "about" },
-      { section: "Technical Skills", weight: "1.5 Marks", id: "skills" },
-      { section: "S&AI Open-Source Contributions", weight: "3 Marks", id: "contributions" },
-      { section: "Featured Projects", weight: "2.5 Marks", id: "projects" },
-      { section: "Education & Achievements", weight: "1 Mark", id: "education" },
-      { section: "Contact", weight: "1 Mark", id: "contact" },
+      { section: "About Me", id: "about" },
+      { section: "Technical Skills", id: "skills" },
+      { section: "S&AI Open-Source Contributions", id: "contributions" },
+      { section: "Featured Projects", id: "projects" },
+      { section: "Education & Achievements", id: "education" },
+      { section: "Contact", id: "contact" },
     ]
   }
 };
@@ -271,7 +270,7 @@ export const featuredProjects = [
     type: "Independent Engineering Project",
     badge: "Active Production Web App",
     problemStatement: "Engineering students and developers often rely on generic, unverified website templates that lack technical transparency, authentic evidence, or structured grading alignment for university evaluations.",
-    solutionOverview: "Architected a responsive, dark-mode developer portfolio incorporating a live GitHub REST API dashboard, an interactive Unix-style terminal emulator, and a structured single-source data model aligned with the Newton School of Technology S&AI 10-mark evaluation rubric.",
+    solutionOverview: "Architected a responsive, dark-mode developer portfolio incorporating a live GitHub REST API dashboard, an interactive Unix-style terminal emulator, and a structured single-source data model aligned with the Newton School of Technology S&AI evaluation rubric.",
     architectureApproach: "Developed with React 18, Vite, and Tailwind CSS. The application employs modular component architecture, state-driven command interpretation, live asynchronous GitHub API fetching with fallback error boundaries, and full keyboard navigation compliance.",
     techStack: ["React 18", "Vite", "Tailwind CSS", "JavaScript (ES6+)", "Lucide React", "GitHub REST API"],
     individualContribution: "Designed the full UI/UX system, created the terminal command interpreter with history buffer, implemented client-side data validation for task/PR structures, and engineered responsive layouts.",

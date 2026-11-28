@@ -34,8 +34,6 @@ export default function About() {
               }}
             >
               <span>Section 1 • S&AI Evaluation Rubric</span>
-              <span className="w-1 h-1 rounded-full bg-purple-400" />
-              <span className="font-bold text-white">Weight: 1 Mark</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               About Me & Academic Profile
@@ -156,7 +154,7 @@ export default function About() {
               onClick={playClick}
               className="text-purple-400 hover:text-purple-300 flex items-center gap-1 font-semibold"
             >
-              <span>Explore S&AI Contributions (3 Marks)</span>
+              <span>Explore S&AI Contributions</span>
               <ChevronRight className="w-4 h-4" />
             </a>
           </div>

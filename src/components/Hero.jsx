@@ -58,7 +58,7 @@ export default function Hero() {
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <span>NST • S&AI Evaluation (10 Marks Total)</span>
+            <span>NST • S&AI Portfolio Evaluation</span>
           </div>
         </div>
 

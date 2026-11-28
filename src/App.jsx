@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { ThemeProvider } from './context/ThemeContext';
+import BackgroundCanvas from './components/3d/BackgroundCanvas';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,8 +12,12 @@ import GitHubDashboard from './components/GitHubDashboard';
 import InteractiveTerminal from './components/InteractiveTerminal';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ThemeStudioModal from './components/ThemeStudioModal';
+import ModeSelectorModal from './components/ModeSelectorModal';
+import SettingsModal from './components/SettingsModal';
+import { useState, useEffect } from 'react';
 
-export default function App() {
+function PortfolioApp() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -37,12 +43,20 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white">
-      {/* Navigation Bar */}
+    <div className="min-h-screen text-slate-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white relative">
+      {/* Background 3D canvas (behind everything) */}
+      <BackgroundCanvas />
+
+      {/* Navigation */}
       <Navbar activeSection={activeSection} onNavigate={setActiveSection} />
 
-      {/* Main Content Sections */}
-      <main className="flex-grow">
+      {/* Theme Studio, Mode Selector & Settings Modals */}
+      <ThemeStudioModal />
+      <ModeSelectorModal />
+      <SettingsModal />
+
+      {/* Main Content */}
+      <main className="flex-grow relative z-10">
         <Hero />
         <About />
         <Skills />
@@ -54,8 +68,15 @@ export default function App() {
         <Contact />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <PortfolioApp />
+    </ThemeProvider>
   );
 }

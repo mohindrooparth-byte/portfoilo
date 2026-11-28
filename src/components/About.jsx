@@ -1,5 +1,6 @@
 import React from 'react';
 import { personalInfo, learningJourney } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
 import { 
   GraduationCap, 
   Compass, 
@@ -10,10 +11,13 @@ import {
   BookOpen, 
   Code2, 
   Award,
-  ChevronRight
+  ChevronRight,
+  Sparkles
 } from 'lucide-react';
 
 export default function About() {
+  const { themeConfig, playClick, playHover } = useTheme();
+
   return (
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 relative">
       <div className="max-w-6xl mx-auto">
@@ -21,7 +25,14 @@ export default function About() {
         {/* Section Header with S&AI Evaluation Rubric Tag */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-purple-950/60 border border-purple-800/60 text-purple-300 text-xs font-mono mb-3">
+            <div 
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono mb-3 border"
+              style={{
+                backgroundColor: `${themeConfig.accent}20`,
+                borderColor: `${themeConfig.accent}50`,
+                color: themeConfig.accent
+              }}
+            >
               <span>Section 1 • S&AI Evaluation Rubric</span>
               <span className="w-1 h-1 rounded-full bg-purple-400" />
               <span className="font-bold text-white">Weight: 1 Mark</span>
@@ -34,7 +45,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 glass-panel px-3 py-2 rounded-lg">
             <span className="text-emerald-400 font-bold">STATUS:</span>
             <span>First Year B.Tech • Class of 2030</span>
           </div>
@@ -44,62 +55,82 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           
           {/* Academic Foundation Card */}
-          <div className="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all shadow-md">
-            <div className="w-12 h-12 rounded-xl bg-purple-950 border border-purple-800 flex items-center justify-center text-purple-400 mb-5">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">Degree & University</h3>
-            <div className="space-y-1.5 text-sm text-slate-300">
-              <p className="font-semibold text-slate-100">{personalInfo.degree}</p>
-              <p className="text-purple-300 font-mono text-xs">{personalInfo.branch}</p>
-              <p className="text-slate-400 text-xs">{personalInfo.institution}</p>
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">Current Status:</span>
-                <span className="text-emerald-400 font-semibold">{personalInfo.academicYear}</span>
+          <div className="p-6 rounded-2xl glass-panel shadow-md flex flex-col justify-between">
+            <div>
+              <div 
+                className="w-12 h-12 rounded-xl flex items-center justify-center border mb-5"
+                style={{
+                  backgroundColor: `${themeConfig.accent}20`,
+                  borderColor: `${themeConfig.accent}50`,
+                  color: themeConfig.accent
+                }}
+              >
+                <GraduationCap className="w-6 h-6" />
               </div>
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">Graduation:</span>
-                <span className="text-slate-200">{personalInfo.graduationYear}</span>
+              <h3 className="text-lg font-bold text-white mb-2">Degree & University</h3>
+              <div className="space-y-1.5 text-sm text-slate-300">
+                <p className="font-semibold text-slate-100">{personalInfo.degree}</p>
+                <p className="text-purple-300 font-mono text-xs">{personalInfo.branch}</p>
+                <p className="text-slate-400 text-xs">{personalInfo.institution}</p>
+                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400">Current Status:</span>
+                  <span className="text-emerald-400 font-semibold">{personalInfo.academicYear}</span>
+                </div>
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400">Graduation:</span>
+                  <span className="text-slate-200">{personalInfo.graduationYear}</span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Technical Focus Card */}
-          <div className="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all shadow-md">
-            <div className="w-12 h-12 rounded-xl bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400 mb-5">
-              <Terminal className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">Technical Core</h3>
-            <p className="text-sm text-slate-300 mb-4 leading-relaxed">
-              Grounding in Unix/Linux operating systems, Python programming, and command-line test suites.
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {['Python', 'Git Internals', 'Linux / POSIX', 'Test Automation', 'CLI Engineering'].map((item) => (
-                <span key={item} className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800/80 text-slate-300 border border-slate-700/80">
-                  {item}
-                </span>
-              ))}
+          <div className="p-6 rounded-2xl glass-panel shadow-md flex flex-col justify-between">
+            <div>
+              <div 
+                className="w-12 h-12 rounded-xl flex items-center justify-center border mb-5"
+                style={{
+                  backgroundColor: `${themeConfig.secondary}20`,
+                  borderColor: `${themeConfig.secondary}50`,
+                  color: themeConfig.secondary
+                }}
+              >
+                <Terminal className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Technical Core</h3>
+              <p className="text-sm text-slate-300 mb-4 leading-relaxed">
+                Grounding in Unix/Linux operating systems, Python programming, and command-line test suites.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {['Python', 'Git Internals', 'Linux / POSIX', 'Test Automation', 'CLI Engineering'].map((item) => (
+                  <span key={item} className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800/80 text-slate-300 border border-slate-700/80">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Career Objective Card */}
-          <div className="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all shadow-md">
-            <div className="w-12 h-12 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 mb-5">
-              <Target className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">Career Objective</h3>
-            <p className="text-sm text-slate-300 mb-4 leading-relaxed">
-              Committed to becoming an <span className="text-cyan-300 font-semibold">AI/ML Engineer</span>, combining rigorous mathematical intuition with scalable systems engineering.
-            </p>
-            <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800 text-xs font-mono text-slate-400">
-              Target: Applied Deep Learning, Mathematical Optimization, and Open-Source AI tooling.
+          <div className="p-6 rounded-2xl glass-panel shadow-md flex flex-col justify-between">
+            <div>
+              <div className="w-12 h-12 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 mb-5">
+                <Target className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Career Objective</h3>
+              <p className="text-sm text-slate-300 mb-4 leading-relaxed">
+                Committed to becoming an <span className="text-cyan-300 font-semibold">AI/ML Engineer</span>, combining rigorous mathematical intuition with scalable systems engineering.
+              </p>
+              <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800 text-xs font-mono text-slate-400">
+                Target: Applied Deep Learning, Mathematical Optimization, and Open-Source AI tooling.
+              </div>
             </div>
           </div>
 
         </div>
 
         {/* Narrative Section */}
-        <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 relative overflow-hidden mb-16 shadow-lg">
+        <div className="p-8 rounded-2xl glass-card-elevated border relative overflow-hidden mb-16 shadow-lg">
           <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
           
           <div className="flex items-center gap-2 mb-4 text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold">
@@ -122,6 +153,7 @@ export default function About() {
             </div>
             <a 
               href="#contributions" 
+              onClick={playClick}
               className="text-purple-400 hover:text-purple-300 flex items-center gap-1 font-semibold"
             >
               <span>Explore S&AI Contributions (3 Marks)</span>
@@ -148,11 +180,21 @@ export default function About() {
             {learningJourney.map((item, idx) => (
               <div key={idx} className="relative pl-6 md:pl-8 group">
                 {/* Timeline Dot */}
-                <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-900 border-2 border-purple-500 group-hover:border-blue-400 group-hover:scale-125 transition-all shadow-sm" />
+                <div 
+                  className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-900 border-2 transition-all shadow-sm group-hover:scale-125"
+                  style={{ borderColor: themeConfig.accent }}
+                />
 
-                <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                <div className="p-5 rounded-xl glass-panel hover:border-slate-600 transition-colors">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-800/60">
+                    <span 
+                      className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded border"
+                      style={{
+                        backgroundColor: `${themeConfig.accent}20`,
+                        borderColor: `${themeConfig.accent}50`,
+                        color: themeConfig.accent
+                      }}
+                    >
                       {item.period}
                     </span>
                     <span className="text-xs font-mono text-slate-400">
@@ -160,20 +202,17 @@ export default function About() {
                     </span>
                   </div>
 
-                  <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
+                  <h4 className="text-base font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
                     {item.title}
                   </h4>
 
-                  <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                  <p className="text-xs text-slate-300 mb-4 leading-relaxed">
                     {item.description}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {item.skillsGained.map((skill) => (
-                      <span 
-                        key={skill}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-slate-700/60"
-                      >
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.skillsGained.map((skill, sIdx) => (
+                      <span key={sIdx} className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-slate-400 border border-slate-800">
                         {skill}
                       </span>
                     ))}

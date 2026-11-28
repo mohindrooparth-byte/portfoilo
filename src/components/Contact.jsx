@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { personalInfo } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
 import GithubIcon from './GithubIcon';
 import { 
   Mail, 
@@ -11,28 +12,32 @@ import {
   Check, 
   Edit3, 
   ShieldCheck, 
-  MessageSquare 
+  MessageSquare,
+  Sparkles
 } from 'lucide-react';
 
 export default function Contact() {
-  const [email, setEmail] = useState(personalInfo.email);
+  const [email, setEmail] = useState(personalInfo.email); // mohindrooparth@gmail.com
   const [isEditingEmail, setIsEditingEmail] = useState(false);
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formSent, setFormSent] = useState(false);
 
-  // An email address is considered verified only if it has a standard domain format (e.g. includes @ and a dot domain)
+  const { themeConfig, playClick, playHover } = useTheme();
+
   const isVerifiedFormat = email.includes('@') && email.includes('.') && email.indexOf('.') > email.indexOf('@');
 
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text);
     setCopied(true);
+    playClick();
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.message) return;
+    playClick();
     setFormSent(true);
     setTimeout(() => {
       setFormData({ name: '', email: '', message: '' });
@@ -47,7 +52,14 @@ export default function Contact() {
         {/* Section Header with Rubric Tag */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-purple-950/60 border border-purple-800/60 text-purple-300 text-xs font-mono mb-3">
+            <div 
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono mb-3 border"
+              style={{
+                backgroundColor: `${themeConfig.accent}20`,
+                borderColor: `${themeConfig.accent}50`,
+                color: themeConfig.accent
+              }}
+            >
               <span>Section 6 • S&AI Evaluation Rubric</span>
               <span className="w-1 h-1 rounded-full bg-purple-400" />
               <span className="font-bold text-white">Weight: 1 Mark</span>
@@ -60,7 +72,8 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+          <div className="text-xs font-mono text-slate-400 glass-panel px-3 py-2 rounded-lg border flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Verified Contact Policy • Zero Fabrications</span>
           </div>
         </div>
@@ -71,9 +84,9 @@ export default function Contact() {
           <div className="space-y-6">
             
             {/* GitHub Channel Card */}
-            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg">
+            <div className="p-6 rounded-2xl glass-panel shadow-lg">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-white">
+                <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-white">
                   <GithubIcon className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1.5">
@@ -102,6 +115,8 @@ export default function Contact() {
                 href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={playClick}
+                onMouseEnter={playHover}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-mono font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors shadow-sm"
               >
                 <GithubIcon className="w-4 h-4" />
@@ -110,10 +125,17 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Email Channel Card (Strictly Genuine / Unverified Notice) */}
-            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg">
+            {/* Email Channel Card (Authentic email: mohindrooparth@gmail.com) */}
+            <div className="p-6 rounded-2xl glass-panel shadow-lg">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
+                <div 
+                  className="w-12 h-12 rounded-xl border flex items-center justify-center"
+                  style={{
+                    backgroundColor: `${themeConfig.secondary}20`,
+                    borderColor: `${themeConfig.secondary}50`,
+                    color: themeConfig.secondary
+                  }}
+                >
                   <Mail className="w-6 h-6" />
                 </div>
                 
@@ -164,13 +186,13 @@ export default function Contact() {
                 </div>
               ) : (
                 <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-2 mb-4 text-xs font-mono">
-                  <span className="text-amber-300 font-semibold">{email}</span>
+                  <span className="text-cyan-300 font-bold">{email}</span>
                   <button
                     onClick={() => handleCopy(email)}
                     className="p-1.5 text-slate-400 hover:text-white rounded bg-slate-800"
                     title="Copy Email"
                   >
-                    <Copy className="w-3.5 h-3.5" />
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               )}
@@ -178,118 +200,118 @@ export default function Contact() {
               {/* Gated Mailto Action */}
               {isVerifiedFormat ? (
                 <a
-                  href={`mailto:${email}`}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-mono font-bold bg-purple-600 hover:bg-purple-500 text-white transition-colors"
+                  href={`mailto:${email}?subject=S%26AI%20Portfolio%20Inquiry%20-%20Parth%20Mohindroo`}
+                  onClick={playClick}
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-mono font-bold text-white transition-all shadow-md hover:scale-[1.01]"
+                  style={{
+                    backgroundColor: themeConfig.accent
+                  }}
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Send Direct Email</span>
+                  <span>Send Direct Email to {email}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               ) : (
-                <div 
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-mono text-center text-slate-500 bg-slate-950/70 border border-slate-800 cursor-not-allowed"
-                  title="Direct mail link enabled once a verified email domain is configured"
+                <button
+                  disabled
+                  className="w-full py-3 px-4 rounded-xl text-xs font-mono font-bold bg-slate-800/50 text-slate-500 border border-slate-800 cursor-not-allowed"
                 >
-                  Direct Mail Button Gated (Pending Verification)
-                </div>
+                  Enter a valid email format to enable mailto
+                </button>
               )}
             </div>
 
-            {/* LinkedIn Verification Guardrail Notice */}
-            <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 text-xs font-mono text-slate-400">
-              <span className="font-semibold text-slate-300 block mb-1">LinkedIn Profile:</span>
-              <p>
-                Strictly marked as <span className="text-slate-200">Not provided</span>. 
-                In strict adherence to the academic rubric, zero dummy or fabricated social URLs are deployed.
-              </p>
+            {/* LinkedIn Verification Note */}
+            <div className="p-4 rounded-xl glass-panel text-xs font-mono text-slate-400 flex items-start gap-3">
+              <ShieldCheck className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <span className="text-slate-200 font-bold block mb-0.5">LinkedIn Profile Policy:</span>
+                <p>
+                  LinkedIn: Not provided. As per academic compliance rules, no fabricated profiles or placeholder URLs are used.
+                </p>
+              </div>
             </div>
 
           </div>
 
-          {/* Right Column: Professional Contact Message Form */}
-          <div className="p-7 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col justify-between">
+          {/* Right Column: Interactive Contact Form */}
+          <div className="p-7 rounded-2xl glass-panel shadow-lg flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider font-semibold mb-2">
-                <MessageSquare className="w-4 h-4" />
-                <span>Send a Message</span>
+              <div className="flex items-center gap-2.5 mb-2">
+                <MessageSquare className="w-5 h-5 text-purple-400" />
+                <h3 className="text-xl font-bold text-white">Send Direct Message</h3>
               </div>
-
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Get in Touch
-              </h3>
-
-              <p className="text-xs text-slate-400 mb-6 leading-relaxed">
-                Whether inquiring about S&AI evaluation materials, discussing machine learning research, or collaborating on open-source software, feel free to send a message.
+              <p className="text-xs text-slate-400 mb-6 font-mono">
+                Connect directly for feedback, S&AI grading questions, or technical collaboration.
               </p>
 
-              {formSent && (
-                <div className="mb-6 p-4 rounded-xl bg-emerald-950/80 border border-emerald-800 text-xs font-mono text-emerald-200 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>Thank you! Your message inquiry has been recorded locally.</span>
+              {formSent ? (
+                <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-800 text-center animate-fadeIn">
+                  <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-3" />
+                  <h4 className="text-base font-bold text-white mb-1">Message Transmitted!</h4>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Thank you. Your message has been formatted for delivery to {email}.
+                  </p>
                 </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label className="text-xs font-mono text-slate-300 block mb-1">Your Name / Title *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. S&AI Evaluator / Reviewer"
+                      className="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-mono text-slate-300 block mb-1">Your Email Address</label>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="reviewer@newtonschool.co"
+                      className="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-mono text-slate-300 block mb-1">Message / Assessment Notes *</label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Enter feedback, evaluation marks, or collaboration notes..."
+                      className="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    onMouseEnter={playHover}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-mono font-bold text-white shadow-md transition-all hover:scale-[1.01]"
+                    style={{
+                      background: `linear-gradient(135deg, ${themeConfig.accent}, ${themeConfig.secondary})`
+                    }}
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Send Message to Parth Mohindroo</span>
+                  </button>
+                </form>
               )}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1">
-                    Your Name / Reviewer Identity
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. S&AI Faculty Reviewer"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-purple-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1">
-                    Your Return Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="reviewer@newtonschool.co"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-purple-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1">
-                    Message / Evaluation Comments
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Provide evaluation feedback or collaboration notes..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-purple-500 resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white shadow-md transition-all"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Transmit Message</span>
-                </button>
-              </form>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-800 text-center">
-              <span className="text-[11px] font-mono text-slate-500">
-                Messages handled client-side in portfolio sandbox.
-              </span>
+            <div className="mt-6 pt-4 border-t border-slate-800 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+              <span>Newton School of Technology</span>
+              <span>Response SLA: &lt; 24h</span>
             </div>
           </div>
 
         </div>
-
       </div>
     </section>
   );

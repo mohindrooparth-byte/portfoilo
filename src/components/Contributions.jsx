@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { saiContributions, personalInfo } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
+import GitBranchVisualizer from './3d/GitBranchVisualizer';
 import { 
   GitBranch, 
   GitPullRequest, 
@@ -13,16 +15,21 @@ import {
   Terminal, 
   Edit3, 
   Info,
-  Search
+  Search,
+  Sparkles
 } from 'lucide-react';
 
 export default function Contributions() {
   const [tasks, setTasks] = useState(saiContributions);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeTaskId, setActiveTaskId] = useState(1);
   const [copiedId, setCopiedId] = useState(null);
   const [editingTask, setEditingTask] = useState(null);
   const [editFormData, setEditFormData] = useState({ officialTaskId: '', prUrl: '' });
+  
+  const { themeConfig, playClick, playHover } = useTheme();
+  const taskCardsRef = useRef({});
 
   // Extract unique categories for filtering
   const categories = ['All', ...new Set(tasks.map((t) => t.category))];
@@ -41,10 +48,12 @@ export default function Contributions() {
   const handleCopy = (text, id) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
+    playClick();
     setTimeout(() => setCopiedId(null), 2000);
   };
 
   const handleStartEdit = (task) => {
+    playClick();
     setEditingTask(task.id);
     setEditFormData({
       officialTaskId: task.officialTaskId,
@@ -53,6 +62,7 @@ export default function Contributions() {
   };
 
   const handleSaveEdit = (taskId) => {
+    playClick();
     setTasks(tasks.map(t => {
       if (t.id === taskId) {
         return {
@@ -66,6 +76,15 @@ export default function Contributions() {
     setEditingTask(null);
   };
 
+  const handleSelectNode = (nodeId) => {
+    setActiveTaskId(nodeId);
+    setSelectedCategory('All');
+    const el = taskCardsRef.current[nodeId];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <section id="contributions" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 relative">
       <div className="max-w-6xl mx-auto">
@@ -73,8 +92,15 @@ export default function Contributions() {
         {/* Section Header with Rubric Tag */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-purple-950/80 border border-purple-700/80 text-purple-300 text-xs font-mono mb-3">
-              <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
+            <div 
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono mb-3 border"
+              style={{
+                backgroundColor: `${themeConfig.accent}20`,
+                borderColor: `${themeConfig.accent}60`,
+                color: themeConfig.accent
+              }}
+            >
+              <span className="w-2 h-2 rounded-full animate-ping" style={{ backgroundColor: themeConfig.accent }} />
               <span>Section 3 • S&AI Evaluation Rubric</span>
               <span className="w-1 h-1 rounded-full bg-purple-400" />
               <span className="font-bold text-white">Weight: 3 Marks (Core Section)</span>
@@ -93,16 +119,20 @@ export default function Contributions() {
 
           {/* S&AI Repository Quick Action & Counter Badge */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="px-4 py-2.5 rounded-xl bg-purple-950/40 border border-purple-800/60 text-xs font-mono text-purple-200 flex items-center justify-between gap-3 shadow-inner">
+            <div className="px-4 py-2.5 rounded-xl glass-panel text-xs font-mono text-purple-200 flex items-center justify-between gap-3 shadow-inner">
               <span className="text-slate-400">Audit Status:</span>
-              <span className="font-bold text-purple-300">10 Git Development Tasks Documented</span>
+              <span className="font-bold text-white">10 Tasks Documented</span>
             </div>
 
             <a
               href={personalInfo.saiRepoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white shadow-md shadow-purple-600/20 transition-all"
+              onClick={playClick}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold text-white shadow-md transition-all hover:scale-105"
+              style={{
+                background: `linear-gradient(135deg, ${themeConfig.accent}, ${themeConfig.secondary})`
+              }}
             >
               <FolderGit2 className="w-4 h-4" />
               <span>View S&AI Repository</span>
@@ -111,8 +141,14 @@ export default function Contributions() {
           </div>
         </div>
 
+        {/* 1. Animated Git Branch Visualization (10 Connected Nodes) */}
+        <GitBranchVisualizer 
+          onSelectTask={handleSelectNode} 
+          activeTaskId={activeTaskId} 
+        />
+
         {/* Anti-Fabrication & Editable Architecture Notice */}
-        <div className="mb-8 p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono text-slate-300">
+        <div className="mb-8 p-4 rounded-xl glass-panel flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono text-slate-300">
           <div className="flex items-start gap-2.5">
             <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
             <div>
@@ -138,12 +174,18 @@ export default function Contributions() {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  playClick();
+                  setSelectedCategory(cat);
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all ${
                   selectedCategory === cat
-                    ? 'bg-purple-600 text-white font-semibold shadow-md shadow-purple-600/30'
+                    ? 'text-white font-semibold shadow-md'
                     : 'bg-slate-900/90 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
                 }`}
+                style={{
+                  backgroundColor: selectedCategory === cat ? themeConfig.accent : undefined
+                }}
               >
                 {cat}
               </button>
@@ -168,82 +210,70 @@ export default function Contributions() {
           {filteredTasks.map((task) => {
             const isEditing = editingTask === task.id;
             const hasPrUrl = task.prUrl && task.prUrl.trim().length > 0;
+            const isFocusActive = activeTaskId === task.id;
 
             return (
               <div
                 key={task.id}
-                className="flex flex-col justify-between rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-slate-700 transition-all p-6 shadow-lg hover:shadow-xl relative group"
+                ref={(el) => (taskCardsRef.current[task.id] = el)}
+                className={`flex flex-col justify-between rounded-2xl glass-panel transition-all duration-300 p-6 shadow-lg relative group ${
+                  isFocusActive ? 'ring-2 ring-purple-500 scale-[1.01] shadow-2xl' : 'hover:border-slate-600'
+                }`}
+                style={{
+                  boxShadow: isFocusActive ? `0 10px 30px -5px ${themeConfig.glowColor}` : undefined
+                }}
               >
                 <div>
                   {/* Card Header: Task Number, Official ID & Category */}
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-purple-950 text-purple-300 border border-purple-800">
+                      <span 
+                        className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold"
+                        style={{ backgroundColor: `${themeConfig.accent}20`, color: themeConfig.accent }}
+                      >
                         {task.taskNumber}
                       </span>
                       
-                      {/* Official Task ID badge (Editable) */}
-                      {isEditing ? (
-                        <input
-                          type="text"
-                          value={editFormData.officialTaskId}
-                          onChange={(e) => setEditFormData({ ...editFormData, officialTaskId: e.target.value })}
-                          className="px-2 py-0.5 text-xs font-mono bg-slate-950 border border-purple-500 rounded text-purple-300 focus:outline-none w-28"
-                          placeholder="Task ID"
-                        />
-                      ) : (
-                        <span 
-                          onClick={() => handleStartEdit(task)}
-                          className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 hover:border-purple-500 cursor-pointer flex items-center gap-1 group/id"
-                          title="Click to edit Official Task ID"
-                        >
-                          <span>{task.officialTaskId}</span>
-                          <Edit3 className="w-2.5 h-2.5 text-slate-500 group-hover/id:text-purple-400" />
-                        </span>
-                      )}
+                      {/* Official Task ID Badge (Editable) */}
+                      <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1">
+                        <span>ID: {task.officialTaskId}</span>
+                      </span>
 
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-950/60 text-blue-300 border border-blue-800/60">
+                      <span className="text-xs font-mono text-cyan-400 px-2 py-0.5 rounded bg-cyan-950/40 border border-cyan-800/40">
                         {task.category}
                       </span>
                     </div>
 
-                    {/* Quick Edit Toggle */}
+                    {/* Edit trigger */}
                     <button
-                      onClick={() => isEditing ? handleSaveEdit(task.id) : handleStartEdit(task)}
-                      className="text-xs font-mono text-slate-400 hover:text-purple-300 flex items-center gap-1 px-2 py-1 rounded bg-slate-800/60 border border-slate-700/60 transition-colors"
-                      title={isEditing ? "Save changes" : "Edit task fields"}
+                      onClick={() => handleStartEdit(task)}
+                      className="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800 transition-colors"
+                      title="Edit Official Task ID / PR URL"
+                      aria-label="Edit Task Details"
                     >
-                      {isEditing ? (
-                        <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                          <Check className="w-3 h-3" /> Save
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-1">
-                          <Edit3 className="w-3 h-3" /> Edit
-                        </span>
-                      )}
+                      <Edit3 className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  {/* Task Name */}
-                  <h3 className="text-xl font-mono font-bold text-white mb-3 group-hover:text-purple-300 transition-colors flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-purple-400 flex-shrink-0" />
-                    <span>{task.name}</span>
+                  {/* Function/Command Name */}
+                  <h3 className="text-xl font-bold text-white mb-2 font-mono flex items-center gap-2">
+                    <Terminal className="w-4 h-4 text-purple-400" />
+                    <span>{task.name}()</span>
                   </h3>
 
-                  {/* Description */}
-                  <div className="mb-4">
-                    <h4 className="text-xs font-mono uppercase text-slate-400 font-semibold mb-1">
-                      Description of Modifications:
+                  {/* Task Description */}
+                  <div className="mb-3">
+                    <h4 className="text-[11px] font-mono uppercase text-slate-400 font-semibold mb-1">
+                      Task Summary:
                     </h4>
-                    <p className="text-sm text-slate-300 leading-relaxed bg-slate-950/50 p-3 rounded-xl border border-slate-800/70">
+                    <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-3 rounded-xl border border-slate-800">
                       {task.description}
                     </p>
                   </div>
 
                   {/* Technical Rationale */}
                   <div className="mb-4">
-                    <h4 className="text-xs font-mono uppercase text-slate-400 font-semibold mb-1">
+                    <h4 className="text-[11px] font-mono uppercase text-purple-300 font-semibold mb-1">
                       Technical Rationale:
                     </h4>
                     <p className="text-xs text-slate-300 leading-relaxed bg-purple-950/20 p-3 rounded-xl border border-purple-900/30">
@@ -251,105 +281,90 @@ export default function Contributions() {
                     </p>
                   </div>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {task.tags.map((tag) => (
-                      <span 
-                        key={tag}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/60"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* If Editing PR URL */}
+                  {/* Editable Form for Official Task ID & PR URL */}
                   {isEditing && (
-                    <div className="mb-4 p-3 rounded-xl bg-slate-950 border border-purple-800/80">
-                      <label className="block text-xs font-mono text-purple-300 mb-1">
-                        Enter Official PR URL for {task.name}:
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://github.com/mohindrooparth-byte/write-yourself-a-git/pull/..."
-                        value={editFormData.prUrl}
-                        onChange={(e) => setEditFormData({ ...editFormData, prUrl: e.target.value })}
-                        className="w-full px-3 py-1.5 text-xs font-mono bg-slate-900 border border-slate-700 rounded text-slate-100 focus:outline-none focus:border-purple-400"
-                      />
-                      <div className="mt-2 flex justify-end gap-2">
+                    <div className="mb-4 p-3.5 rounded-xl bg-slate-950 border border-purple-600/80 space-y-3">
+                      <div>
+                        <label className="text-[11px] font-mono text-purple-300 block mb-1">Official Task ID:</label>
+                        <input
+                          type="text"
+                          value={editFormData.officialTaskId}
+                          onChange={(e) => setEditFormData({ ...editFormData, officialTaskId: e.target.value })}
+                          placeholder="e.g. TASK-01"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono bg-slate-900 border border-slate-700 rounded-lg text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-mono text-purple-300 block mb-1">Pull Request URL (Genuine):</label>
+                        <input
+                          type="url"
+                          value={editFormData.prUrl}
+                          onChange={(e) => setEditFormData({ ...editFormData, prUrl: e.target.value })}
+                          placeholder="https://github.com/.../pull/123"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono bg-slate-900 border border-slate-700 rounded-lg text-white"
+                        />
+                      </div>
+                      <div className="flex gap-2 justify-end">
                         <button
                           onClick={() => setEditingTask(null)}
-                          className="px-2 py-1 text-xs text-slate-400 hover:text-white"
+                          className="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-300 rounded hover:bg-slate-700"
                         >
                           Cancel
                         </button>
                         <button
                           onClick={() => handleSaveEdit(task.id)}
-                          className="px-3 py-1 text-xs font-semibold bg-purple-600 text-white rounded hover:bg-purple-500"
+                          className="px-3 py-1 text-xs font-mono bg-purple-600 text-white rounded hover:bg-purple-500 font-bold"
                         >
                           Save
                         </button>
                       </div>
                     </div>
                   )}
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {task.tags.map((tag) => (
+                      <span key={tag} className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800/80 text-slate-400 border border-slate-700/60">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Card Actions Footer */}
-                <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                  
-                  {/* View Pull Request Button (strictly enabled only with real URL) */}
+                {/* Card Actions: View PR (Conditional) & Repository link */}
+                <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   {hasPrUrl ? (
                     <a
                       href={task.prUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-mono font-semibold bg-purple-600 hover:bg-purple-500 text-white transition-all shadow-md shadow-purple-600/30"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
                     >
                       <GitPullRequest className="w-3.5 h-3.5" />
                       <span>View Pull Request</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   ) : (
-                    <div 
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-mono text-slate-500 bg-slate-950/70 border border-slate-800 cursor-not-allowed select-none group/pr relative"
-                      title="PR URL placeholder: Enter your pull request link to enable."
-                    >
-                      <GitPullRequest className="w-3.5 h-3.5 text-slate-600" />
-                      <span>PR Placeholder (Pending URL)</span>
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                      <AlertCircle className="w-3.5 h-3.5 text-amber-500" />
+                      <span>PR URL: Pending (Editable)</span>
                     </div>
                   )}
 
-                  {/* View Repository Button */}
                   <a
                     href={task.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-mono font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors"
+                    className="flex items-center gap-1.5 text-xs font-mono text-purple-400 hover:text-purple-300 transition-colors"
                   >
-                    <span>View Repository</span>
-                    <ExternalLink className="w-3 h-3 text-slate-400" />
+                    <span>Inspect Git Repo</span>
+                    <ExternalLink className="w-3 h-3" />
                   </a>
-
                 </div>
               </div>
             );
           })}
         </div>
-
-        {/* Empty state if search yields no results */}
-        {filteredTasks.length === 0 && (
-          <div className="text-center py-12 p-8 rounded-2xl bg-slate-900 border border-slate-800">
-            <AlertCircle className="w-8 h-8 text-slate-500 mx-auto mb-2" />
-            <p className="text-slate-300 font-mono text-sm">No tasks match your filter criteria.</p>
-            <button
-              onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
-              className="mt-3 px-3 py-1.5 text-xs font-mono text-purple-400 hover:text-purple-300 underline"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
-
       </div>
     </section>
   );

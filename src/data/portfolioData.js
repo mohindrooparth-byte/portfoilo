@@ -26,10 +26,10 @@ export const personalInfo = {
   saiRepoUrl: "https://github.com/mohindrooparth-byte/write-yourself-a-git",
   portfolioRepoUrl: "https://github.com/mohindrooparth-byte/portfoilo",
   
-  // Contact details (strictly genuine - editable)
-  email: "mohindrooparth@2008",
-  isEmailVerified: false, // Flag to indicate verification status
-  emailNotice: "Note: Email address format is currently pending domain verification. Direct mail links are gated until verification is finalized.",
+  // Contact details (verified and active)
+  email: "mohindrooparth@gmail.com",
+  isEmailVerified: true, // Verified by student
+  emailNotice: "Verified student and developer contact email.",
   linkedin: null, // Strictly null: "LinkedIn: Not provided. Do not generate a fake profile."
   
   // Authentic About Me narrative

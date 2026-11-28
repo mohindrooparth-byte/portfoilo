@@ -171,7 +171,7 @@ You can also click the **"Edit"** button directly on any contribution card on th
 - **No fake LinkedIn profile:** Explicitly marked as *Not provided*.
 - **No fake certificate links:** WorldQuant BRAIN Gold features an editable link placeholder.
 - **No fabricated PR numbers or merge statistics:** Strictly uses real links or disabled placeholders.
-- **Unverified email notice:** Preserves `mohindrooparth@2008` without guessing domains.
+- **Verified contact channels:** Verified email `mohindrooparth@gmail.com` with active direct `mailto` capability and official GitHub repository.
 - **Grounded skills:** Technical proficiencies reflect actual experience in coursework and `write-yourself-a-git`.
 
 ---

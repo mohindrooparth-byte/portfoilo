@@ -161,7 +161,7 @@ export default function InteractiveTerminal() {
             <div className="space-y-2 font-mono text-xs text-slate-300">
               <p className="text-blue-400 font-bold">CONTACT INFORMATION & STATUS:</p>
               <p>GitHub: <a href={personalInfo.githubUrl} target="_blank" rel="noreferrer" className="text-cyan-300 underline">{personalInfo.githubUrl}</a></p>
-              <p>Email: <span className="text-amber-300">{personalInfo.email}</span> (Pending verification)</p>
+              <p>Email: <a href={`mailto:${personalInfo.email}`} className="text-emerald-400 underline">{personalInfo.email}</a> (Verified)</p>
               <p>LinkedIn: <span className="text-slate-500">Not provided (No fake profile)</span></p>
             </div>
           )

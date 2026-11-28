@@ -142,7 +142,7 @@ export default function Contact() {
               </div>
 
               <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-                As per evaluation instructions, raw email address is preserved without inventing a fictitious domain suffix.
+                Official verified contact email for academic evaluation inquiries, project collaborations, and software engineering opportunities.
               </p>
 
               {/* Editable Email Bar */}

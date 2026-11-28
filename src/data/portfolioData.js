@@ -330,10 +330,15 @@ export const achievementData = {
   title: "WorldQuant BRAIN Gold",
   organization: "WorldQuant",
   achievementDate: "28 October 2026",
-  description: "Attained Gold-level achievement on the WorldQuant BRAIN quantitative research and modeling platform, reflecting rigorous mathematical problem solving, quantitative analysis, and algorithmic model development.",
-  verificationStatus: "Verified Competency Milestone",
-  verificationLink: "", // Editable placeholder: strictly no fake link
-  badgeText: "Gold Achievement"
+  awardRecipient: "Parth Mohindroo",
+  credentialTitle: "Certificate of Accomplishment",
+  challengeName: "WorldQuant Challenge®",
+  authorizedBy: "Nitish Maini (Chief Strategy Officer of WorldQuant)",
+  certificateImage: "./worldquant-gold-certificate.jpg",
+  description: "Official Certificate of Accomplishment awarded to Parth Mohindroo in recognition for reaching GOLD LEVEL in the WorldQuant Challenge® on the WorldQuant BRAIN quantitative research and modeling platform.",
+  verificationStatus: "Official Certificate Verified & Documented",
+  verificationLink: "./worldquant-gold-certificate.jpg", // Linked to verified certificate image
+  badgeText: "Gold Level Verified"
 };
 
 export const terminalCommandsHelp = [
